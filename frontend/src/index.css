@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 블룸버그 터미널 스타일 기본 설정 */
+:root {
+  --terminal-bg: #1a1a2e;
+  --terminal-surface: #16213e;
+  --terminal-border: #0f3460;
+  --terminal-text: #e1e1e1;
+  --terminal-muted: #7f8c8d;
+  --terminal-accent: #00d4ff;
+  --terminal-success: #00ff88;
+  --terminal-danger: #ff4757;
+  --terminal-warning: #ffa502;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--terminal-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--terminal-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-accent);
+}
+
+/* 글로우 효과 */
+.glow-green {
+  text-shadow: 0 0 10px var(--terminal-success);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px var(--terminal-danger);
+}
+
+.glow-blue {
+  text-shadow: 0 0 10px var(--terminal-accent);
+}
+
+/* 카드 스타일 */
+.terminal-card {
+  @apply bg-terminal-surface border border-terminal-border rounded-lg p-4;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+  @apply bg-terminal-accent text-terminal-bg font-semibold py-2 px-4 rounded transition-all duration-200;
+}
+
+.btn-primary:hover {
+  @apply opacity-90 transform scale-105;
+  box-shadow: 0 0 15px var(--terminal-accent);
+}
+
+.btn-success {
+  @apply bg-terminal-success text-terminal-bg font-semibold py-2 px-4 rounded transition-all duration-200;
+}
+
+.btn-danger {
+  @apply bg-terminal-danger text-white font-semibold py-2 px-4 rounded transition-all duration-200;
+}
+
+/* 입력 필드 스타일 */
+.terminal-input {
+  @apply bg-terminal-bg border border-terminal-border text-terminal-text rounded px-3 py-2 w-full;
+  @apply focus:outline-none focus:border-terminal-accent focus:ring-1 focus:ring-terminal-accent;
+}
+
+/* 테이블 스타일 */
+.terminal-table {
+  @apply w-full border-collapse;
+}
+
+.terminal-table th {
+  @apply bg-terminal-border text-terminal-muted text-left px-4 py-2 text-sm uppercase tracking-wider;
+}
+
+.terminal-table td {
+  @apply border-b border-terminal-border px-4 py-3;
+}
+
+.terminal-table tr:hover td {
+  @apply bg-terminal-bg;
+}
+
+/* 티커 애니메이션 */
+.ticker-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+
+/* 로딩 스피너 */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-terminal-border border-t-terminal-accent;
+}
+
+/* Plotly 차트 컨테이너 */
+.chart-container {
+  @apply bg-terminal-surface border border-terminal-border rounded-lg overflow-hidden;
+}
+
+.chart-container .js-plotly-plot {
+  background: transparent !important;
+}

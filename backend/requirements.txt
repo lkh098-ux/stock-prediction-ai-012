@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
+yfinance
+fredapi
+pandas
+numpy
+scikit-learn
+torch
+apscheduler
+httpx
+python-multipart
+aiosqlite
+pytest
+pytest-asyncio

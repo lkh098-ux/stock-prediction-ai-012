@@ -1,3 +1,11 @@
+# Project Specific Ignores
+backend/stock_prediction.db
+backend/logs/
+frontend/node_modules/
+frontend/dist/
+.env
+*.db
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
